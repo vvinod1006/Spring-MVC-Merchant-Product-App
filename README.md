@@ -1,37 +1,179 @@
-# MerchantHub – Spring MVC + JSP + Hibernate
+# Merchant Product Management System
 
-This is the migrated version of the supplied Merchant Product Management project. The JSP screens and styling are retained while the Servlet-based request handling has been replaced with Spring MVC.
+A web-based Merchant Product Management System developed using **Java, Spring MVC, Hibernate, JSP, and MySQL**. The application allows merchants to register, securely log in, manage their accounts, and maintain their product inventory through a user-friendly dashboard.
 
-## Technology stack
-- Java 8+
-- Spring MVC 5.3.39 (annotation-based configuration)
-- JSP + JSTL + Bootstrap 5
-- Hibernate ORM 5.6.15
-- MySQL 8
-- Maven WAR project; deploy on Apache Tomcat 9
+## Overview
 
-## Architecture
-Browser/JSP → `DispatcherServlet` (registered by `WebAppInitializer`) → Controller → Service → Repository → Hibernate `SessionFactory` → MySQL.
+The project follows the **Spring MVC architecture** with a layered approach, separating presentation, controller, business logic, and database operations.
+
+It demonstrates the implementation of MVC architecture, dependency injection, Hibernate ORM, session management, and database connectivity in a Java web application.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Java | Backend programming |
+| Spring MVC | Web application framework |
+| Hibernate | ORM and database operations |
+| JSP | Frontend and presentation layer |
+| HTML5 & CSS3 | Web page structure and styling |
+| Bootstrap | Responsive UI design |
+| MySQL | Database |
+| Maven | Dependency management and build |
+| Apache Tomcat 9 | Application server |
+| Eclipse IDE | Development environment |
+
+## Application Architecture
+
+The application follows a layered architecture:
+
+```text
+JSP (Frontend)
+      |
+      v
+DispatcherServlet
+      |
+      v
+Controller Layer
+      |
+      v
+Service Layer
+      |
+      v
+Repository / DAO Layer
+      |
+      v
+Hibernate ORM
+      |
+      v
+MySQL Database
+```
 
 ## Features
-- Merchant registration with required-field, phone, password-length and duplicate email/phone validation
-- Merchant login and HTTP session management
-- Protected dashboard, product inventory and add-product pages
-- Merchant-specific product listing
-- Logout
 
-## Setup
-1. Install JDK 8 or later, Maven, MySQL 8 and Apache Tomcat 9. This project uses the `javax.servlet` namespace, so use Tomcat 9 (not Tomcat 10/11).
-2. Start MySQL and ensure the database user has permission to create/use `merchantproductappdb`.
-3. Open `src/main/java/org/dcl/merchantproductapp/config/RootConfig.java` and update `setUsername` and `setPassword` to match your local MySQL credentials. Defaults are `root` / `admin`, matching the supplied project's persistence configuration.
-4. Build from the project root: `mvn clean package`.
-5. Copy `target/Merchant_Product_App_SpringMVC.war` into Tomcat 9's `webapps` folder and start Tomcat.
-6. Open `http://localhost:8080/Merchant_Product_App_SpringMVC/`.
+### Merchant Management
+- Merchant registration.
+- Merchant login and authentication.
+- Session management.
+- Logout functionality.
 
-Hibernate is configured with `hbm2ddl.auto=update`; it creates/updates the `merchant` and `product` tables on first startup. Existing tables with the same entity/table names are retained where compatible. Back up existing data before testing schema changes.
+### Product Management
+- Add new products.
+- View merchant-specific products.
+- Store product details such as name, brand, category, and price.
+- Associate products with their respective merchants.
 
-## Eclipse import
-Use **File → Import → Existing Maven Projects**, select this folder, then run **Maven → Update Project**. Configure a Tomcat 9 server in Eclipse and add the project.
+### Dashboard
+- Merchant dashboard after successful login.
+- Easy navigation between product management pages.
+- Responsive and user-friendly interface.
 
-## Important security note
-To preserve the original application's login behavior and keep the migration straightforward, this version still stores passwords as plain text, as the supplied project did. For production, replace this with BCrypt password hashing and add CSRF protection, server-side authorization filters/interceptors, and stronger validation.
+## Project Structure
+
+```text
+Merchant_Product_App_SpringMVC/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── org/dcl/merchantproductapp/
+│       │       ├── config/
+│       │       ├── controller/
+│       │       ├── service/
+│       │       ├── repository/
+│       │       ├── dto/
+│       │       └── ...
+│       │
+│       ├── resources/
+│       │
+│       └── webapp/
+│           ├── WEB-INF/
+│           │   └── views/
+│           └── assets/
+│               └── css/
+│
+├── pom.xml
+└── README.md
+```
+
+## Database Configuration
+
+1. Install and start MySQL.
+2. Create the database:
+
+```sql
+CREATE DATABASE merchantproductappdb;
+```
+
+3. Configure your MySQL username and password in the project's database configuration.
+4. Hibernate is configured to automatically create or update the required tables.
+
+## How to Run the Project
+
+**Prerequisites**
+- JDK 8 or compatible configured JDK.
+- Eclipse IDE.
+- Apache Tomcat 9.
+- MySQL Server.
+- Maven.
+
+**Steps**
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Merchant-Product-App-SpringMVC.git
+```
+
+2. Import the project into Eclipse as an existing Maven project.
+
+3. Update the MySQL database credentials.
+
+4. Right-click the project and select:
+
+```text
+Run As → Maven Build
+```
+
+5. Enter the Maven goal:
+
+```bash
+clean package
+```
+
+6. Deploy the generated WAR file to Apache Tomcat 9.
+
+7. Start the Tomcat server and access:
+
+```text
+http://localhost:8080/Merchant_Product_App_SpringMVC/
+```
+
+## Learning Outcomes
+
+- Understanding Spring MVC architecture.
+- Implementing the Controller-Service-Repository pattern.
+- Configuring Spring MVC using Java-based configuration.
+- Integrating Hibernate with Spring MVC.
+- Performing database operations using ORM.
+- Implementing session management and request handling.
+- Building dynamic web pages using JSP.
+
+## Future Enhancements
+
+- Implement Spring Security for authentication and authorization.
+- Add product update and delete functionality.
+- Implement password encryption using BCrypt.
+- Add search and filtering for products.
+- Introduce form validation and exception handling.
+
+## Author
+
+**V. Vinod Kumar**
+
+Java Full Stack Developer | Spring MVC | Hibernate | JSP | MySQL
+
+
+---
+
+If you find this project useful, feel free to explore the repository and share your feedback.
